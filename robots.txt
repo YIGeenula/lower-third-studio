@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace with your real deployed domain after publishing
+Sitemap: https://example.com/sitemap.xml

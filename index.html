@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LowerThird Studio — Free Animated Lower Third &amp; OBS Overlay Builder</title>
+  <meta name="description" content="Create custom animated YouTube subscribe, Twitch follow, Kick, TikTok, Instagram, and Discord lower third overlays in your browser. Export transparent OBS HTML free with no watermark." />
+  <meta name="keywords" content="free lower third generator, youtube subscribe animation maker, obs lower third overlay, twitch follow overlay builder, streamlabs animated overlay, transparent html overlay" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://example.com/" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/jpeg" href="avatar.jpg" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LowerThird Studio" />
+  <meta property="og:title" content="LowerThird Studio — Free Animated Lower Third &amp; OBS Overlay Builder" />
+  <meta property="og:description" content="Design custom YouTube, Twitch, Kick, TikTok, Instagram, and Discord subscribe overlays right in your browser. Export clean transparent HTML straight into OBS." />
+  <meta property="og:url" content="https://example.com/" />
+  <meta property="og:image" content="https://example.com/avatar.jpg" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LowerThird Studio — Free Animated Lower Third Builder" />
+  <meta name="twitter:description" content="Build custom animated lower thirds for YouTube, Twitch, Kick, and more. Free, no watermark, OBS ready." />
+  <meta name="twitter:image" content="https://example.com/avatar.jpg" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "LowerThird Studio",
+        "url": "https://example.com/",
+        "description": "Free browser-based animated lower third and subscribe overlay builder for creators."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "LowerThird Studio",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://example.com/studio.html",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Create and export custom transparent animated lower thirds for YouTube, Twitch, Kick, Instagram, TikTok, X, Discord, Spotify, and GitHub."
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <!-- Ambient Blurred Color Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">LT</span>
+        <span>LowerThird Studio</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#templates">Templates</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+
+      <a href="studio.html" class="btn primary sm">Open Studio →</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-tag">
+        <span class="live-dot"></span>
+        <span>v2.0 • Free &amp; browser-based</span>
+      </div>
+
+      <h1>
+        Clean animated lower thirds.<br />
+        <span>Built for your stream, not a subscription.</span>
+      </h1>
+
+      <p class="hero-sub">
+        A fast, no-account overlay studio for YouTube, Twitch, Kick, TikTok, Instagram, and Discord. Customize every
+        detail in your browser and export clean transparent HTML straight into OBS.
+      </p>
+
+      <div class="hero-cta">
+        <a href="studio.html" class="btn primary lg">Open Studio →</a>
+        <a href="#templates" class="btn lg">Browse Templates</a>
+      </div>
+
+          <div class="trust-row">
+            <span>No watermark</span>
+            <span>No sign-up</span>
+            <span>OBS &amp; Streamlabs ready</span>
+            <span>10 platform presets</span>
+          </div>
+
+          <!-- Flat Hardware-Style Live Preview Frame -->
+          <div class="showcase">
+            <div class="showcase-bar">
+              <div class="win-dots"><i></i><i></i><i></i></div>
+              <span>studio.html — live overlay preview</span>
+              <span>1920×1080</span>
+            </div>
+              <div class="showcase-stage">
+                <div class="demo-lt">
+                  <div class="demo-card">
+                    <div class="demo-avatar-wrap">
+                      <div class="demo-ring"></div>
+                      <img src="avatar.jpg" alt="Creator Avatar" class="demo-avatar" />
+                    </div>
+                    <div class="demo-info">
+                      <div class="demo-name">YOUR CHANNEL</div>
+                      <div class="demo-handle">@yourhandle • Subscribe for more!</div>
+                    </div>
+                    <div class="demo-btn">SUBSCRIBE</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+  </section>
+
+  <!-- Features Bento -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Capabilities</div>
+        <h2>Everything you need. Nothing in the way.</h2>
+        <p>Designed to feel like a crisp hardware utility — fast to open, easy to tune, and ready to drop into any
+          broadcast scene.</p>
+      </div>
+
+          <div class="bento-grid">
+            <article class="bento-card">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7" />
+                  <rect x="14" y="3" width="7" height="7" />
+                  <rect x="14" y="14" width="7" height="7" />
+                  <rect x="3" y="14" width="7" height="7" />
+                </svg>
+              </div>
+              <h3>10 Platform Presets</h3>
+              <p>Switch between YouTube, Twitch, Kick, Instagram, TikTok, X, Discord, Spotify, GitHub, and Custom with
+                matched icons and colors.</p>
+            </article>
+
+              <article class="bento-card">
+                <div class="bento-icon">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </div>
+                <h3>Standalone OBS Export</h3>
+                <p>Download a single transparent HTML file or copy a clean <code>?obs=1</code> link straight into an OBS
+                  Browser Source.</p>
+              </article>
+
+                <article class="bento-card">
+                  <div class="bento-icon">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                  </div>
+                  <h3>Animation &amp; SFX Engine</h3>
+                  <p>Control entry motion, cursor style, spark or confetti bursts, speed, hold time, and synthesized Web
+                    Audio click/bell sounds.</p>
+                </article>
+
+                  <article class="bento-card">
+                    <div class="bento-icon">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 8v8M8 12h8" />
+                      </svg>
+                    </div>
+                    <h3>Drag &amp; Drop Avatars</h3>
+                    <p>Drop any PNG, JPG, GIF, or WebP avatar with circle, rounded, square, or hexagon masks and an
+                      optional spinning ring.</p>
+                  </article>
+
+                    <article class="bento-card">
+                      <div class="bento-icon">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                          stroke-width="2">
+                          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                        </svg>
+                      </div>
+                      <h3>Shareable Links &amp; JSON</h3>
+                      <p>Send a link containing your exact setup to editors or back up presets as JSON. Everything runs
+                        locally in your browser.</p>
+                    </article>
+
+                      <article class="bento-card">
+                        <div class="bento-icon">
+                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                          </svg>
+                        </div>
+                        <h3>Chroma &amp; Safe Guides</h3>
+                        <p>Preview on Dark, Green Screen, Blue Screen, or Alpha backgrounds with built-in 16:9 title and
+                          action safe guides.</p>
+                      </article>
+          </div>
+      </div>
+  </section>
+
+  <!-- Templates -->
+  <section class="section" id="templates">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Presets</div>
+        <h2>Start from a working layout.</h2>
+        <p>Click any preset to load it directly into the studio and swap in your own name and avatar.</p>
+      </div>
+
+      <div class="template-grid">
+        <a href="studio.html?preset=youtube" class="template-card">
+          <div class="tpl-bar yt"></div>
+          <h3>YouTube Gaming</h3>
+          <p>Subscribe button, ringing bell, and blue-orange glow pill.</p>
+          <span class="tpl-link">Load preset →</span>
+        </a>
+
+        <a href="studio.html?preset=twitch" class="template-card">
+          <div class="tpl-bar tw"></div>
+          <h3>Twitch Streamer</h3>
+          <p>Purple &amp; teal theme with follow action and heart icon.</p>
+          <span class="tpl-link">Load preset →</span>
+        </a>
+
+        <a href="studio.html?preset=neon" class="template-card">
+          <div class="tpl-bar neon"></div>
+          <h3>Neon Cyber</h3>
+          <p>Crisp neon outline card with confetti burst particles.</p>
+          <span class="tpl-link">Load preset →</span>
+        </a>
+
+        <a href="studio.html?preset=minimal" class="template-card">
+          <div class="tpl-bar min"></div>
+          <h3>Clean Minimal</h3>
+          <p>Low-key monochrome glass bar for podcasts and tutorials.</p>
+          <span class="tpl-link">Load preset →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Workflow</div>
+        <h2>Three steps to live.</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01 / BRAND</div>
+          <h3>Upload &amp; label</h3>
+          <p>Drop your profile picture, pick a platform preset, and enter your channel name and tagline.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02 / TUNE</div>
+          <h3>Dial in style &amp; motion</h3>
+          <p>Adjust colors, fonts, scale, entry animation, cursor, particles, and hold duration.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03 / EXPORT</div>
+          <h3>Drop into OBS</h3>
+          <p>Download standalone HTML or paste the clean overlay link into a Browser Source.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Creator Feedback -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Community</div>
+        <h2>Used by creators who keep it simple.</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="quote-card">
+          <p class="quote-text">“Took 30 seconds to match my Twitch colors and drop the Browser Source into OBS.
+            Cleanest subscribe pop I’ve used.”</p>
+          <div class="quote-meta"><strong>Rohan V.</strong><span>VARIETY STREAMER</span></div>
+        </div>
+        <div class="quote-card">
+          <p class="quote-text">“I send one share link to my editor and he gets my exact lower third without opening
+            After Effects.”</p>
+          <div class="quote-meta"><strong>Maya K.</strong><span>YOUTUBE CREATOR</span></div>
+        </div>
+        <div class="quote-card">
+          <p class="quote-text">“Built-in click &amp; bell SFX plus green screen mode saved me so much time on weekly
+            tutorials.”</p>
+          <div class="quote-meta"><strong>Dev P.</strong><span>VIDEO EDITOR</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+      <section class="section" style="border-bottom: none;">
+        <div class="container">
+          <div class="cta-box">
+            <div>
+              <h2>Ready to build yours?</h2>
+              <p>No account required. Everything saves locally in your browser.</p>
+            </div>
+            <a href="studio.html" class="btn primary lg">Open Studio →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container footer-inner">
+          <span>LowerThird Studio — Free creator overlay builder.</span>
+          <a href="studio.html">Launch Studio</a>
+        </div>
+      </footer>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Editor — LowerThird Studio</title>
+  <meta name="description" content="Customize your animated lower third overlay with 10 platform presets, custom colors, fonts, animations, SFX, and one-click OBS HTML export." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://example.com/studio.html" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/jpeg" href="avatar.jpg" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LowerThird Studio" />
+  <meta property="og:title" content="Studio Editor — LowerThird Studio" />
+  <meta property="og:description" content="Design, preview, and export custom transparent animated lower thirds for YouTube, Twitch, Kick, and OBS." />
+  <meta property="og:url" content="https://example.com/studio.html" />
+  <meta property="og:image" content="https://example.com/avatar.jpg" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://example.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Studio Editor",
+        "item": "https://example.com/studio.html"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;600;700;800&family=Montserrat:wght@600;700;800&family=Outfit:wght@500;600;700;800&family=Poppins:wght@500;600;700;800&family=Roboto+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-dark">
+  <!-- Top Floating Toolbar -->
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <a href="index.html" class="btn" title="Back to Website" style="padding:5px 10px;font-size:11.5px;">← Home</a>
+      <span class="brand-dot"></span>
+      <span class="brand-title">LowerThird <strong>Studio</strong></span>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="replayBtn" class="btn primary" title="Replay animation (R)">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        Replay
+      </button>
+      <button id="randomBtn" class="btn" title="Randomize style & theme">Surprise Me</button>
+      <label class="toggle-chip" title="Loop animation automatically">
+        <input type="checkbox" id="loopToggle" checked />
+        <span>Loop</span>
+      </label>
+      <label class="toggle-chip" title="Toggle synthesized click & bell sounds">
+        <input type="checkbox" id="soundToggle" />
+        <span>SFX</span>
+      </label>
+      <button id="toggleSidebarBtn" class="btn" title="Toggle Editor Panel (H)">Hide Editor (H)</button>
+    </div>
+  </header>
+
+  <button id="showUiBtn" class="show-ui-btn" title="Show Studio UI (H)">Show Studio (H)</button>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Live Preview Stage -->
+    <main class="stage pos-bottom-left" id="stage">
+      <!-- Optional 16:9 Safe Area Guides -->
+      <div class="safe-guides" id="safeGuides">
+        <div class="guide-box title-safe"><span>Title Safe</span></div>
+        <div class="guide-box action-safe"><span>Action Safe</span></div>
+      </div>
+
+      <!-- Lower Third Widget -->
+      <div class="lower-third style-pill anim-pop" id="lowerThird" aria-label="Lower Third Overlay">
+        <div class="lt-glow" id="ltGlow"></div>
+
+        <div class="lt-card" id="ltCard">
+          <!-- Avatar -->
+          <div class="avatar-wrap shape-circle" id="avatarWrap">
+            <div class="avatar-ring" id="avatarRing"></div>
+            <img src="avatar.jpg" alt="Profile Picture" class="avatar-img" id="avatarImg" />
+            <span class="platform-badge" id="platformBadge" aria-hidden="true"></span>
+          </div>
+
+          <!-- Info -->
+          <div class="channel-info">
+            <div class="channel-name-row">
+              <span class="channel-name" id="channelName">YOUR CHANNEL</span>
+              <span class="verified-icon" id="verifiedIcon" aria-hidden="true"></span>
+            </div>
+            <div class="channel-handle" id="channelHandle">@yourhandle • Subscribe for more!</div>
+          </div>
+
+          <!-- Actions -->
+          <div class="actions">
+            <div class="sub-btn-wrap">
+              <button class="sub-btn" id="subBtn" type="button">
+                <span class="sub-ripple" id="subRipple"></span>
+                <span class="sub-text-default" id="subTextDefault">SUBSCRIBE</span>
+                <span class="sub-text-done">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span id="subTextDone">SUBSCRIBED</span>
+                </span>
+              </button>
+              <div class="particles" id="subParticles"></div>
+            </div>
+
+            <div class="bell-wrap" id="secondaryWrap">
+              <button class="bell-btn" id="bellBtn" type="button" aria-label="Secondary action">
+                <span id="secondaryIcon"></span>
+                <svg class="bell-waves" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round">
+                  <path d="M2.5 8.5a10 10 0 0 1 2-5" />
+                  <path d="M21.5 8.5a10 10 0 0 0-2-5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Animated Cursor -->
+          <div class="cursor" id="cursor" aria-hidden="true"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Studio Inspector Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="content">Content</button>
+        <button class="tab" data-tab="platform">Platform</button>
+        <button class="tab" data-tab="style">Style</button>
+        <button class="tab" data-tab="animate">Animate</button>
+        <button class="tab" data-tab="export">Export</button>
+      </nav>
+
+      <div class="panel-scroll">
+        <!-- TAB: CONTENT -->
+        <section class="panel active" id="panel-content">
+          <div class="field">
+            <label for="nameInput">Display Name</label>
+            <input type="text" id="nameInput" maxlength="32" value="YOUR CHANNEL" placeholder="Channel / Brand Name" />
+          </div>
+
+          <div class="field">
+            <label for="handleInput">Handle / Subtitle</label>
+            <input type="text" id="handleInput" maxlength="60" value="@yourhandle • Subscribe for more!"
+              placeholder="@handle or tagline" />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="ctaInput">Button Text</label>
+              <input type="text" id="ctaInput" maxlength="16" value="SUBSCRIBE" />
+            </div>
+            <div class="field">
+              <label for="doneInput">Clicked Text</label>
+              <input type="text" id="doneInput" maxlength="16" value="SUBSCRIBED" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Profile Picture</label>
+            <div class="avatar-dropzone" id="avatarDropzone">
+              <img src="avatar.jpg" alt="Preview" id="avatarPreviewSmall" />
+              <div class="drop-meta">
+                <strong>Upload or drop image</strong>
+                <span>PNG, JPG, GIF, WebP</span>
+              </div>
+              <input type="file" id="avatarFileInput" accept="image/*" hidden />
+            </div>
+            <button type="button" class="btn-link" id="resetAvatarBtn">Reset to default avatar</button>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="avatarShapeSelect">Avatar Shape</label>
+              <select id="avatarShapeSelect">
+                <option value="circle">Circle</option>
+                <option value="rounded">Rounded Square</option>
+                <option value="square">Square</option>
+                <option value="hex">Hexagon</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="verifiedSelect">Badge</label>
+              <select id="verifiedSelect">
+                <option value="check">Verified Check</option>
+                <option value="star">Star Badge</option>
+                <option value="crown">Crown</option>
+                <option value="none">None</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="switch-row">
+            <span>Show Platform Badge</span>
+            <input type="checkbox" id="showBadgeToggle" checked />
+          </div>
+          <div class="switch-row">
+            <span>Show Spinning Ring</span>
+            <input type="checkbox" id="showRingToggle" checked />
+          </div>
+          <div class="switch-row">
+            <span>Show Secondary Button (Bell/Heart)</span>
+            <input type="checkbox" id="showSecondaryToggle" checked />
+          </div>
+        </section>
+
+        <!-- TAB: PLATFORM -->
+        <section class="panel" id="panel-platform">
+          <p class="panel-hint">Pick a platform preset to auto-apply icons, button labels, and brand colors.</p>
+          <div class="platform-grid" id="platformGrid"></div>
+
+          <div class="divider"></div>
+          <label class="section-label">Quick Theme Presets</label>
+          <div class="theme-grid" id="themeGrid"></div>
+        </section>
+
+        <!-- TAB: STYLE -->
+        <section class="panel" id="panel-style">
+          <div class="row-2">
+            <div class="field">
+              <label for="cardStyleSelect">Card Style</label>
+              <select id="cardStyleSelect">
+                <option value="pill">Pill</option>
+                <option value="rounded">Rounded Card</option>
+                <option value="sharp">Broadcast Bar</option>
+                <option value="glass">Glassmorphism</option>
+                <option value="neon">Neon Outline</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fontSelect">Font Family</label>
+              <select id="fontSelect">
+                <option value="'Inter', sans-serif">Inter</option>
+                <option value="'Poppins', sans-serif">Poppins</option>
+                <option value="'Montserrat', sans-serif">Montserrat</option>
+                <option value="'Outfit', sans-serif">Outfit</option>
+                <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
+                <option value="'Roboto Mono', monospace">Roboto Mono</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="positionSelect">Stage Position</label>
+            <select id="positionSelect">
+              <option value="bottom-left">Bottom Left</option>
+              <option value="bottom-center">Bottom Center</option>
+              <option value="bottom-right">Bottom Right</option>
+              <option value="top-left">Top Left</option>
+              <option value="top-center">Top Center</option>
+              <option value="top-right">Top Right</option>
+              <option value="center">Center</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="scaleRange">Scale</label>
+              <span id="scaleVal">1.00×</span>
+            </div>
+            <input type="range" id="scaleRange" min="0.6" max="1.6" step="0.05" value="1" />
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="glowRange">Glow Intensity</label>
+              <span id="glowVal">85%</span>
+            </div>
+            <input type="range" id="glowRange" min="0" max="100" step="5" value="85" />
+          </div>
+
+          <div class="divider"></div>
+          <label class="section-label">Custom Colors</label>
+
+          <div class="color-grid">
+            <label class="color-item">
+              <span>Accent 1</span>
+              <input type="color" id="colorAccent1" value="#22a7ff" />
+            </label>
+            <label class="color-item">
+              <span>Accent 2</span>
+              <input type="color" id="colorAccent2" value="#ff8c1a" />
+            </label>
+            <label class="color-item">
+              <span>Button</span>
+              <input type="color" id="colorButton" value="#ff0033" />
+            </label>
+            <label class="color-item">
+              <span>Card BG</span>
+              <input type="color" id="colorCardBg" value="#0e0f16" />
+            </label>
+            <label class="color-item">
+              <span>Text</span>
+              <input type="color" id="colorText" value="#ffffff" />
+            </label>
+            <label class="color-item">
+              <span>Subtitle</span>
+              <input type="color" id="colorMuted" value="#a6aec4" />
+            </label>
+          </div>
+        </section>
+
+        <!-- TAB: ANIMATE -->
+        <section class="panel" id="panel-animate">
+          <div class="field">
+            <label for="entrySelect">Entry Animation</label>
+            <select id="entrySelect">
+              <option value="pop">Pop & Expand</option>
+              <option value="slide-up">Slide Up</option>
+              <option value="slide-left">Slide from Left</option>
+              <option value="slide-right">Slide from Right</option>
+              <option value="zoom">Zoom Burst</option>
+            </select>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="cursorSelect">Cursor Style</label>
+              <select id="cursorSelect">
+                <option value="arrow">Classic Arrow</option>
+                <option value="hand">Pointer Hand</option>
+                <option value="none">No Cursor</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="particleSelect">Click Effect</label>
+              <select id="particleSelect">
+                <option value="burst">Spark Burst</option>
+                <option value="confetti">Confetti</option>
+                <option value="none">None</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="speedRange">Animation Speed</label>
+              <span id="speedVal">1.0×</span>
+            </div>
+            <input type="range" id="speedRange" min="0.5" max="2" step="0.1" value="1" />
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="holdRange">Hold Duration</label>
+              <span id="holdVal">2.0s</span>
+            </div>
+            <input type="range" id="holdRange" min="1" max="8" step="0.5" value="2" />
+          </div>
+
+          <div class="divider"></div>
+          <label class="section-label">Stage Background</label>
+          <div class="bg-grid">
+            <button class="bg-btn active" data-bg="bg-dark">Dark</button>
+            <button class="bg-btn" data-bg="bg-green">Green</button>
+            <button class="bg-btn" data-bg="bg-blue">Blue</button>
+            <button class="bg-btn" data-bg="bg-transparent">Alpha</button>
+          </div>
+          <div class="switch-row" style="margin-top: 10px;">
+            <span>Show 16:9 Safe Guides</span>
+            <input type="checkbox" id="guidesToggle" />
+          </div>
+        </section>
+
+        <!-- TAB: EXPORT -->
+        <section class="panel" id="panel-export">
+          <p class="panel-hint">Publish your overlay anywhere — OBS Studio, Streamlabs, vMix, or share a live link.</p>
+
+          <button class="btn-block primary" id="exportHtmlBtn">
+            Download Standalone HTML (OBS Ready)
+          </button>
+          <button class="btn-block" id="copyObsUrlBtn">
+            Copy Clean OBS Overlay Link
+          </button>
+          <button class="btn-block" id="copyShareUrlBtn">
+            Copy Editable Share Link
+          </button>
+          <button class="btn-block" id="copyEmbedBtn">
+            Copy Website Embed (&lt;iframe&gt;)
+          </button>
+
+          <div class="divider"></div>
+          <label class="section-label">Preset Backup (JSON)</label>
+          <div class="row-2">
+            <button class="btn-block" id="exportJsonBtn">Export JSON</button>
+            <button class="btn-block" id="importJsonBtn">Import JSON</button>
+          </div>
+          <input type="file" id="importJsonInput" accept="application/json" hidden />
+
+          <div class="divider"></div>
+          <button class="btn-block danger" id="resetAllBtn">Reset All to Defaults</button>
+
+          <div class="shortcuts-box">
+            <strong>Shortcuts</strong>
+            <div><kbd>H</kbd> Toggle Editor UI &nbsp; <kbd>R</kbd> Replay &nbsp; <kbd>Ctrl+S</kbd> Export JSON</div>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
